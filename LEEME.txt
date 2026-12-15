@@ -1,0 +1,42 @@
+LUCES AMBIENTALES (bombillo + tira LED) - estructura del proyecto
+==================================================================
+
+Luces\                       <- carpeta principal (desde aqui se ejecuta todo)
+  Firmware\                 <- programa de la placa ESP32 (ver Firmware\LEEME_PLACA.txt)
+    tira_emisor\tira_emisor.ino
+  Control\                   <- todo el codigo
+    __init__.py              hace de "paquete" y expone la libreria Tuya BLE
+    const.py                 constantes del protocolo Tuya BLE (libreria)
+    exceptions.py            errores de la libreria
+    manager.py               credenciales de dispositivos (libreria)
+    tuya_ble.py              libreria Tuya BLE del proyecto ha_tuya_ble (MIT)
+    LICENSE_ha_tuya_ble_MIT.txt
+    luz_pantalla.py          conexion y sincronizacion del BOMBILLO con la pantalla
+    luz_backend.py           puente entre la interfaz Java y Python
+    LuzAmbientalApp.java     interfaz grafica
+    iniciar_luz_java.bat     lanzador (debe estar un nivel por debajo de la carpeta principal)
+    tira_beacon.py           control de la TIRA LED (cifrado + emisor por placa ESP32)
+    luz_dual.py              sincroniza BOMBILLO y TIRA con una sola captura de pantalla
+    explorar_tira.py         (diagnostico, opcional)
+    extraer_btsnoop.py       (diagnostico, opcional)
+    Devide 1\
+      devices.json           claves de tus dispositivos (SECRETO: no lo compartas)
+
+Se crean solos y se pueden borrar: Control\__pycache__\, diagnostico_luz.log,
+estado_tira.json (contador de la tira).
+
+PROGRAMAS NECESARIOS
+  - Java 11 o superior (JDK)
+  - Python 3.10 o superior (se uso 3.11)
+  - pip install bleak bleak-retry-connector pycryptodome mss numpy pillow
+
+COMO USARLO
+  - Interfaz (bombillo + tira): doble clic en Control\iniciar_luz_java.bat
+    (si la placa ESP32 no esta conectada, usa solo el bombillo; para desactivar la tira
+     pon USAR_TIRA = False al inicio de Control\luz_backend.py)
+  - Los dos a la vez por consola:  python -m Control.luz_dual
+  - Bombillo por consola (desde la carpeta Luces):
+        python -m Control.luz_pantalla diag | test | pantalla
+  - Tira LED (desde la carpeta Luces):
+        python -m Control.tira_beacon verificar | escuchar | test | pantalla  [--puerto auto]
+    (la tira necesita la placa ESP32: Windows no puede emitir su anuncio)

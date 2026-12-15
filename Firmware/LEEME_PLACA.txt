@@ -1,0 +1,31 @@
+PLACA ESP32 COMO EMISOR DE LA TIRA LED
+======================================
+
+QUE COMPRAR
+  Una placa de desarrollo ESP32 (por ejemplo "ESP32 DevKit", modulo ESP32-WROOM-32) con
+  conector USB y chip CP2102 o CH340. Cable USB de datos (no solo de carga).
+
+CARGAR EL PROGRAMA (una sola vez)
+  1. Instala Arduino IDE 2.x.
+  2. Archivo > Preferencias > "Gestor de URLs adicionales de tarjetas", agrega:
+        https://espressif.github.io/arduino-esp32/package_esp32_index.json
+  3. Herramientas > Placa > Gestor de tarjetas: busca "esp32" e instala
+     "esp32 by Espressif Systems" version 2.0.17 (o la ultima 2.0.x).
+  4. Herramientas > Administrar bibliotecas: busca "NimBLE-Arduino" (autor h2zero) e instala
+     la version 1.4.3 (o la ultima 1.4.x). NO la 2.x.
+  5. Abre Firmware\tira_emisor\tira_emisor.ino.
+  6. Herramientas > Placa: "ESP32 Dev Module". Herramientas > Puerto: el COM de la placa.
+  7. Pulsa Subir (flecha). Si se queda en "Connecting...", mantén pulsado el boton BOOT de
+     la placa hasta que empiece a cargar.
+  8. Abre el Monitor Serie a 115200 baudios (con "Nueva linea" activado): debe decir
+     "LISTO tira_emisor v1". Escribe PING y debe responder PONG. Luego CIERRA el Monitor Serie
+     (si queda abierto, el PC no podra usar el puerto).
+
+USO DESDE EL PC (carpeta Luces)
+  pip install pyserial
+  python -m Control.tira_beacon escuchar --segundos 20      <- mueve la tira UNA vez desde la app
+  python -m Control.tira_beacon test --puerto auto
+  python -m Control.tira_beacon pantalla --puerto auto
+  Si "auto" no encuentra la placa, usa --puerto COM5 (el que muestre Arduino IDE).
+
+La placa queda junto a la tira, conectada por USB al PC.
